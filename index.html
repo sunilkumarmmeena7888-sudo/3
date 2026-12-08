@@ -6,96 +6,97 @@
   <title>BscScan — BNB Smart Chain Security Audit</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #090c12; color: #ffffff; display: flex; justify-content: center; min-height: 100vh; }
-    .app-container { width: 100%; max-width: 430px; background: #0a0d14; min-height: 100vh; display: flex; flex-direction: column; }
+    body { background: #0a0c10; color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; }
+    .app-container { width: 100%; max-width: 430px; background: #0a0c10; min-height: 100vh; display: flex; flex-direction: column; }
 
     /* Header */
-    .brand-header { padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); background: #0a0d14; position: sticky; top: 0; z-index: 20; }
+    .brand-header { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.07); background: #0a0c10; position: sticky; top: 0; z-index: 20; }
     .brand-logo { display: flex; align-items: center; gap: 10px; }
-    .brand-icon { width: 28px; height: 28px; border-radius: 50%; background: rgba(243, 186, 47, 0.14); border: 1px solid rgba(243, 186, 47, 0.45); display: flex; align-items: center; justify-content: center; color: #f3ba2f; font-weight: 800; font-size: 13px; }
-    .brand-text h1 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    .security-badge { background: rgba(243, 186, 47, 0.16); color: #f3ba2f; font-size: 8px; padding: 2px 6px; border-radius: 4px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-subtitle { font-size: 10px; color: #718096; margin-top: 1px; }
-    .chain-badge { background: rgba(0, 211, 149, 0.08); border: 1px solid rgba(0, 211, 149, 0.25); border-radius: 20px; padding: 5px 10px; display: flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.3px; }
+    .brand-icon { width: 30px; height: 30px; border-radius: 50%; background: rgba(243, 186, 47, 0.14); border: 1px solid rgba(243, 186, 47, 0.45); display: flex; align-items: center; justify-content: center; color: #f3ba2f; font-weight: 800; font-size: 14px; }
+    .brand-text h1 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; color: #ffffff; }
+    .security-badge { background: rgba(243, 186, 47, 0.16); color: #f3ba2f; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand-subtitle { font-size: 11px; color: #718096; margin-top: 2px; }
+    .chain-badge { background: rgba(0, 211, 149, 0.08); border: 1px solid rgba(0, 211, 149, 0.28); border-radius: 999px; padding: 6px 11px; display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.3px; }
     .dot-green { width: 6px; height: 6px; background: #00d395; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #00d395; }
 
     /* Content */
-    .content-area { padding: 15px 16px 20px; display: flex; flex-direction: column; gap: 14px; }
-    .card { background: #11151e; border: 1px solid #1d2330; border-radius: 14px; padding: 16px; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .card-label { font-size: 10px; color: #718096; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
-    .card-mini-ico { color: #64748b; font-size: 12px; }
-    .card-value { font-size: 23px; font-weight: 800; margin-bottom: 5px; letter-spacing: -0.2px; }
+    .content-area { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: #12151c; border: 1px solid #1e232e; border-radius: 16px; padding: 18px 16px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .card-label { font-size: 11px; color: #7b8798; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .card-mini-ico { color: #64748b; font-size: 13px; }
+    .card-value { font-size: 26px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
     .text-yellow { color: #f3ba2f; }
     .text-green { color: #00d395; }
-    .card-subtext-green { font-size: 11px; color: #00d395; font-weight: 600; }
-    .card-subtext-gray { font-size: 11px; color: #718096; }
+    .card-subtext-green { font-size: 12px; color: #00d395; font-weight: 600; }
+    .card-subtext-gray { font-size: 12px; color: #7b8798; }
 
-    .hero-block { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 2px; margin-bottom: 2px; }
-    .banner-pill { border: 1px solid rgba(243, 186, 47, 0.35); border-radius: 999px; padding: 6px 14px; font-size: 10px; font-weight: 600; color: #f3ba2f; background: rgba(243, 186, 47, 0.06); }
-    .main-heading { text-align: center; font-size: 22px; font-weight: 800; line-height: 1.28; }
+    .hero-block { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 4px; margin-bottom: 2px; }
+    .banner-pill { border: 1px solid rgba(243, 186, 47, 0.35); border-radius: 999px; padding: 6px 14px; font-size: 11px; font-weight: 600; color: #f3ba2f; background: rgba(243, 186, 47, 0.06); }
+    .main-heading { text-align: center; font-size: 24px; font-weight: 800; line-height: 1.25; color: #ffffff; }
     .main-heading span { color: #f3ba2f; }
-    .main-desc { text-align: center; font-size: 12px; color: #7c8798; line-height: 1.5; max-width: 370px; }
+    .main-desc { text-align: center; font-size: 12px; color: #7b8798; line-height: 1.55; max-width: 365px; }
 
     /* Token & Verify Card */
-    .verify-box { background: #11151e; border: 1px solid #1d2330; border-radius: 16px; padding: 18px; }
-    .token-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #1c2230; }
-    .token-info { display: flex; align-items: center; gap: 10px; }
-    .token-icon { width: 34px; height: 34px; background: #26a17b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff; flex: none; }
-    .token-title { font-weight: 700; font-size: 14px; }
-    .token-subtitle { font-size: 11px; color: #718096; font-weight: normal; margin-top: 2px; }
+    .verify-box { background: #12151c; border: 1px solid #1e232e; border-radius: 18px; padding: 18px 16px; }
+    .token-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #1c212c; }
+    .token-info { display: flex; align-items: center; gap: 11px; }
+    .token-icon { width: 36px; height: 36px; background: #26a17b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; flex: none; }
+    .token-title { font-weight: 700; font-size: 15px; color: #ffffff; }
+    .token-subtitle { font-size: 11px; color: #7b8798; font-weight: normal; margin-top: 2px; }
     .token-right { text-align: right; }
-    .badge-verified { display: inline-block; border: 1px solid rgba(0, 211, 149, 0.4); color: #00d395; font-size: 10px; padding: 3px 8px; border-radius: 10px; background: rgba(0, 211, 149, 0.06); font-weight: 700; }
+    .badge-verified { display: inline-block; border: 1px solid rgba(0, 211, 149, 0.45); color: #00d395; font-size: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(0, 211, 149, 0.08); font-weight: 700; }
     .audit-proto-sub { font-size: 10px; color: #64748b; margin-top: 4px; }
 
     .verify-hero { display: flex; flex-direction: column; align-items: center; }
-    .verify-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; text-align: center; }
-    .verify-desc { font-size: 11px; color: #7c8798; text-align: center; margin-bottom: 18px; line-height: 1.55; max-width: 330px; }
-    .btn-verify { width: 100%; background: #f3ba2f; color: #090c12; border: none; padding: 15px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .verify-title { font-size: 19px; font-weight: 800; margin-bottom: 8px; text-align: center; color: #ffffff; }
+    .verify-desc { font-size: 12px; color: #7b8798; text-align: center; margin-bottom: 18px; line-height: 1.55; max-width: 330px; }
+    .btn-verify { width: 100%; background: #f3ba2f; color: #090c12; border: none; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-verify:disabled { opacity: 0.65; cursor: not-allowed; }
-    .verify-footer-notes { display: flex; justify-content: space-between; width: 100%; padding-top: 14px; margin-top: 14px; border-top: 1px solid #1c2230; font-size: 10px; color: #718096; }
+    .verify-footer-notes { display: flex; justify-content: space-between; width: 100%; padding-top: 14px; margin-top: 14px; border-top: 1px solid #1c212c; font-size: 11px; color: #7b8798; }
     .note-yellow { color: #f3ba2f; font-weight: 700; }
 
     /* Token Pills Strip */
     .token-pills { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; }
     .token-pills::-webkit-scrollbar { display: none; }
-    .t-pill { flex: none; background: #11151e; border: 1px solid #1d2330; border-radius: 10px; padding: 7px 11px; font-size: 10px; color: #cbd5e1; display: inline-flex; align-items: center; gap: 6px; }
-    .t-pill b { color: #fff; font-weight: 700; }
+    .t-pill { flex: none; background: #12151c; border: 1px solid #1e232e; border-radius: 10px; padding: 8px 12px; font-size: 11px; color: #cbd5e1; display: inline-flex; align-items: center; gap: 6px; }
+    .t-pill b { color: #ffffff; font-weight: 700; }
     .t-pill span { color: #64748b; font-family: monospace; }
 
     /* Transactions Table */
-    .tx-container { background: #11151e; border: 1px solid #1d2330; border-radius: 14px; overflow: hidden; }
-    .tx-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #1d2330; gap: 8px; }
-    .tx-title { font-size: 13px; font-weight: 700; }
-    .tx-right-meta { display: flex; align-items: center; gap: 8px; }
-    .tx-subtitle { font-size: 10px; color: #00d395; font-weight: 600; }
-    .tx-switch { background: #181e2b; border: 1px solid #283247; color: #cbd5e1; font-size: 9px; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+    .tx-container { background: #12151c; border: 1px solid #1e232e; border-radius: 16px; overflow: hidden; }
+    .tx-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #1e232e; gap: 8px; }
+    .tx-title { font-size: 14px; font-weight: 700; color: #ffffff; }
+    .tx-right-meta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .tx-subtitle { font-size: 10px; color: #00d395; font-weight: 700; line-height: 1.25; text-align: right; }
+    .tx-switch { background: #181d28; border: 1px solid #283042; color: #e2e8f0; font-size: 10px; font-weight: 700; padding: 5px 9px; border-radius: 7px; cursor: pointer; line-height: 1.2; }
     .tx-table { width: 100%; border-collapse: collapse; }
-    .tx-table th { font-size: 11px; color: #718096; text-align: left; padding: 10px 14px; font-weight: 600; background: #0e121a; }
+    .tx-table th { font-size: 11px; color: #7b8798; text-align: left; padding: 11px 14px; font-weight: 600; background: #0f1218; border-bottom: 1px solid #191e28; }
     .tx-table th:nth-child(2) { text-align: center; }
     .tx-table th:last-child { text-align: right; }
-    .tx-table td { padding: 12px 14px; font-size: 11px; border-bottom: 1px solid #191f2c; }
+    .tx-table td { padding: 13px 14px; font-size: 12px; border-bottom: 1px solid #191e28; vertical-align: middle; }
     .tx-table tr:last-child td { border-bottom: none; }
     .tx-table td:nth-child(2) { text-align: center; }
     .tx-table td:last-child { text-align: right; font-family: monospace; color: #e2e8f0; }
-    .hash-text { color: #f3ba2f; font-family: monospace; }
-    .method-badge { background: rgba(255,255,255,0.05); color: #cbd5e1; font-size: 10px; padding: 3px 8px; border-radius: 5px; font-weight: 600; }
-    .status-verified { background: rgba(0, 211, 149, 0.12); color: #00d395; border: 1px solid rgba(0, 211, 149, 0.3); font-size: 9px; padding: 3px 8px; border-radius: 999px; font-weight: 700; display: inline-block; }
+    .hash-text { color: #f3ba2f; font-family: monospace; font-size: 12px; }
+    .method-badge { background: rgba(255,255,255,0.06); color: #cbd5e1; font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: 600; display: inline-block; }
+    .amt-cell { text-align: center !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-weight: 700; color: #ffffff !important; }
+    .status-verified { background: rgba(0, 211, 149, 0.12); color: #00d395; border: 1px solid rgba(0, 211, 149, 0.35); font-size: 10px; padding: 3px 9px; border-radius: 999px; font-weight: 700; display: inline-block; }
 
     /* Footer */
-    .site-footer { padding: 22px 16px 26px; border-top: 1px solid #191f2c; margin-top: auto; font-size: 11px; color: #718096; background: #090c12; }
-    .footer-brand { display: flex; align-items: center; gap: 8px; color: #f3ba2f; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
-    .footer-desc { font-size: 11px; color: #718096; line-height: 1.5; margin-bottom: 14px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: #94a3b8; padding-bottom: 14px; border-bottom: 1px solid #161b26; }
+    .site-footer { padding: 22px 16px 28px; border-top: 1px solid #191e28; margin-top: auto; font-size: 12px; color: #7b8798; background: #0a0c10; }
+    .footer-brand { display: flex; align-items: center; gap: 8px; color: #f3ba2f; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+    .footer-desc { font-size: 12px; color: #7b8798; line-height: 1.5; margin-bottom: 14px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #94a3b8; padding-bottom: 14px; border-bottom: 1px solid #161b24; }
     .footer-links a { color: #94a3b8; text-decoration: none; }
-    .footer-copy { text-align: center; font-size: 10px; color: #475569; margin-top: 14px; }
+    .footer-copy { text-align: center; font-size: 11px; color: #475569; margin-top: 14px; }
 
     /* Verified View */
-    .verified-card { background: #11151e; border: 1px solid #1d2330; border-radius: 20px; padding: 28px 20px; text-align: center; }
+    .verified-card { background: #12151c; border: 1px solid #1e232e; border-radius: 20px; padding: 28px 20px; text-align: center; }
     .verified-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-    .verified-subtitle { font-size: 12px; color: #718096; margin-bottom: 24px; }
-    .balance-box { background: #0a0d14; border-radius: 14px; padding: 18px 0; margin-bottom: 24px; border: 1px solid #1d2330; }
-    .balance-label { font-size: 11px; color: #718096; margin-bottom: 6px; text-transform: uppercase; font-weight: 600; }
+    .verified-subtitle { font-size: 12px; color: #7b8798; margin-bottom: 24px; }
+    .balance-box { background: #0a0c10; border-radius: 14px; padding: 18px 0; margin-bottom: 24px; border: 1px solid #1e232e; }
+    .balance-label { font-size: 11px; color: #7b8798; margin-bottom: 6px; text-transform: uppercase; font-weight: 600; }
     .balance-val { font-size: 28px; font-weight: 800; color: #00d395; }
     .btn-continue { width: 100%; background: #f3ba2f; color: #000; border: none; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
     .hidden { display: none; }
@@ -157,7 +158,7 @@
             <div class="token-info">
               <div class="token-icon">₮</div>
               <div class="token-title">
-                <div>Tether USD <span style="font-size:11px; color:#718096; font-weight:normal;">(USDT)</span></div>
+                <div>Tether USD <span style="font-size:12px; color:#7b8798; font-weight:normal;">(USDT)</span></div>
                 <div class="token-subtitle">BEP-20 Standard</div>
               </div>
             </div>
@@ -194,7 +195,7 @@
             <div class="tx-title">Latest Verified Security Transactions</div>
             <div class="tx-right-meta">
               <button id="toggleFeedBtn" type="button" class="tx-switch">Switch Feed</button>
-              <div class="tx-subtitle">● Live On-Chain Feed</div>
+              <div class="tx-subtitle">● Live On-Chain<br>Feed</div>
             </div>
           </div>
 
@@ -246,27 +247,27 @@
             <tbody>
               <tr>
                 <td class="hash-text">0x82b4...3e91</td>
-                <td style="text-align:center; font-family:inherit; font-weight:700;">1,250.00 USDT</td>
+                <td class="amt-cell">1,250.00 USDT</td>
                 <td><span class="status-verified">✓ VERIFIED</span></td>
               </tr>
               <tr>
                 <td class="hash-text">0x44f1...19a8</td>
-                <td style="text-align:center; font-family:inherit; font-weight:700;">520.00 USDT</td>
+                <td class="amt-cell">520.00 USDT</td>
                 <td><span class="status-verified">✓ VERIFIED</span></td>
               </tr>
               <tr>
                 <td class="hash-text">0x192b...a77c</td>
-                <td style="text-align:center; font-family:inherit; font-weight:700;">4,800.00 USDT</td>
+                <td class="amt-cell">4,800.00 USDT</td>
                 <td><span class="status-verified">✓ VERIFIED</span></td>
               </tr>
               <tr>
                 <td class="hash-text">0x661e...88bc</td>
-                <td style="text-align:center; font-family:inherit; font-weight:700;">310.50 USDT</td>
+                <td class="amt-cell">310.50 USDT</td>
                 <td><span class="status-verified">✓ VERIFIED</span></td>
               </tr>
               <tr>
                 <td class="hash-text">0x981a...442e</td>
-                <td style="text-align:center; font-family:inherit; font-weight:700;">9,420.00 USDT</td>
+                <td class="amt-cell">9,420.00 USDT</td>
                 <td><span class="status-verified">✓ VERIFIED</span></td>
               </tr>
             </tbody>
@@ -383,10 +384,4 @@
         if (btn) btn.disabled = true;
         if (btnText) btnText.textContent = "Connecting...";
 
-        prov.request({ method: "eth_requestAccounts" })
-          .then(function (accounts) {
-            if (!accounts || !accounts.length) {
-              throw new Error("No wallet account found.");
-            }
-            provider = prov;
-            accoun
+        prov.request({ method: "eth_requestAccounts" 
