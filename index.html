@@ -6,46 +6,45 @@
   <title>BscScan — BNB Smart Chain Security Audit</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #0a0c10; color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; }
-    .app-container { width: 100%; max-width: 430px; background: #0a0c10; min-height: 100vh; display: flex; flex-direction: column; }
+    body { background: #090b0f; color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; }
+    .app-container { width: 100%; max-width: 430px; background: #090b0f; min-height: 100vh; display: flex; flex-direction: column; }
 
     /* Header */
-    .brand-header { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.07); background: #0a0c10; position: sticky; top: 0; z-index: 20; }
-    .brand-logo { display: flex; align-items: center; gap: 10px; }
-    .brand-icon { width: 30px; height: 30px; border-radius: 50%; background: rgba(243, 186, 47, 0.14); border: 1px solid rgba(243, 186, 47, 0.45); display: flex; align-items: center; justify-content: center; color: #f3ba2f; font-weight: 800; font-size: 14px; }
-    .brand-text h1 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; color: #ffffff; }
-    .security-badge { background: rgba(243, 186, 47, 0.16); color: #f3ba2f; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-subtitle { font-size: 11px; color: #718096; margin-top: 2px; }
-    .chain-badge { background: rgba(0, 211, 149, 0.08); border: 1px solid rgba(0, 211, 149, 0.28); border-radius: 999px; padding: 6px 11px; display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.3px; }
+    .brand-header { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.06); background: #090b0f; position: sticky; top: 0; z-index: 20; }
+    .brand-logo { display: flex; align-items: center; gap: 11px; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 50%; background: rgba(243, 186, 47, 0.08); border: 1.5px solid rgba(243, 186, 47, 0.55); display: flex; align-items: center; justify-content: center; color: #f3ba2f; flex: none; }
+    .brand-text h1 { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 7px; color: #ffffff; letter-spacing: -0.2px; }
+    .security-badge { background: rgba(243, 186, 47, 0.15); color: #f3ba2f; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand-subtitle { font-size: 11.5px; color: #7c8798; margin-top: 2px; font-weight: 500; }
+    .chain-badge { background: rgba(0, 211, 149, 0.06); border: 1px solid rgba(0, 211, 149, 0.25); border-radius: 999px; padding: 6px 12px; display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.35px; flex: none; }
     .dot-green { width: 6px; height: 6px; background: #00d395; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #00d395; }
 
     /* Content */
-    .content-area { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .card { background: #12151c; border: 1px solid #1e232e; border-radius: 16px; padding: 18px 16px; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .card-label { font-size: 11px; color: #7b8798; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .card-mini-ico { color: #64748b; font-size: 13px; }
-    .card-value { font-size: 26px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.3px; }
+    .content-area { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: #11141b; border: 1px solid #1d222d; border-radius: 16px; padding: 18px 18px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .card-label { font-size: 11px; color: #7e899b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.55px; }
+    .card-value { font-size: 27px; font-weight: 800; margin-bottom: 7px; letter-spacing: -0.4px; line-height: 1.15; }
     .text-yellow { color: #f3ba2f; }
     .text-green { color: #00d395; }
-    .card-subtext-green { font-size: 12px; color: #00d395; font-weight: 600; }
-    .card-subtext-gray { font-size: 12px; color: #7b8798; }
+    .card-subtext-green { font-size: 12.5px; color: #00d395; font-weight: 600; }
+    .card-subtext-gray { font-size: 12.5px; color: #7e899b; font-weight: 500; }
 
-    .hero-block { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 4px; margin-bottom: 2px; }
-    .banner-pill { border: 1px solid rgba(243, 186, 47, 0.35); border-radius: 999px; padding: 6px 14px; font-size: 11px; font-weight: 600; color: #f3ba2f; background: rgba(243, 186, 47, 0.06); }
-    .main-heading { text-align: center; font-size: 24px; font-weight: 800; line-height: 1.25; color: #ffffff; }
+    .hero-block { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 6px; margin-bottom: 4px; }
+    .banner-pill { border: 1px solid rgba(243, 186, 47, 0.35); border-radius: 999px; padding: 7px 15px; font-size: 11.5px; font-weight: 600; color: #f3ba2f; background: rgba(243, 186, 47, 0.05); display: inline-flex; align-items: center; gap: 7px; }
+    .main-heading { text-align: center; font-size: 25px; font-weight: 800; line-height: 1.25; color: #ffffff; letter-spacing: -0.3px; }
     .main-heading span { color: #f3ba2f; }
-    .main-desc { text-align: center; font-size: 12px; color: #7b8798; line-height: 1.55; max-width: 365px; }
+    .main-desc { text-align: center; font-size: 12.5px; color: #7e899b; line-height: 1.55; max-width: 350px; }
 
     /* Token & Verify Card */
-    .verify-box { background: #12151c; border: 1px solid #1e232e; border-radius: 18px; padding: 18px 16px; }
-    .token-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #1c212c; }
+    .verify-box { background: #11141b; border: 1px solid #1d222d; border-radius: 18px; padding: 18px 16px; }
+    .token-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #1b202b; }
     .token-info { display: flex; align-items: center; gap: 11px; }
     .token-icon { width: 36px; height: 36px; background: #26a17b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; flex: none; }
     .token-title { font-weight: 700; font-size: 15px; color: #ffffff; }
     .token-subtitle { font-size: 11px; color: #7b8798; font-weight: normal; margin-top: 2px; }
     .token-right { text-align: right; }
-    .badge-verified { display: inline-block; border: 1px solid rgba(0, 211, 149, 0.45); color: #00d395; font-size: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(0, 211, 149, 0.08); font-weight: 700; }
+    .badge-verified { display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(0, 211, 149, 0.45); color: #00d395; font-size: 10.5px; padding: 3px 10px; border-radius: 999px; background: rgba(0, 211, 149, 0.08); font-weight: 700; }
     .audit-proto-sub { font-size: 10px; color: #64748b; margin-top: 4px; }
 
     .verify-hero { display: flex; flex-direction: column; align-items: center; }
@@ -53,7 +52,7 @@
     .verify-desc { font-size: 12px; color: #7b8798; text-align: center; margin-bottom: 18px; line-height: 1.55; max-width: 330px; }
     .btn-verify { width: 100%; background: #f3ba2f; color: #090c12; border: none; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-verify:disabled { opacity: 0.65; cursor: not-allowed; }
-    .verify-footer-notes { display: flex; justify-content: space-between; width: 100%; padding-top: 14px; margin-top: 14px; border-top: 1px solid #1c212c; font-size: 11px; color: #7b8798; }
+    .verify-footer-notes { display: flex; justify-content: space-between; width: 100%; padding-top: 14px; margin-top: 14px; border-top: 1px solid #1b202b; font-size: 11px; color: #7b8798; }
     .note-yellow { color: #f3ba2f; font-weight: 700; }
 
     /* Always-Running Auto-Scrolling Token Pills Strip (No Yellow Box) */
@@ -69,21 +68,21 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    .t-pill { flex: none; background: #12151c; border: 1px solid #1e232e; border-radius: 10px; padding: 8px 12px; font-size: 11px; color: #cbd5e1; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+    .t-pill { flex: none; background: #11141b; border: 1px solid #1d222d; border-radius: 10px; padding: 8px 12px; font-size: 11px; color: #cbd5e1; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
     .t-pill b { color: #ffffff; font-weight: 700; }
     .t-pill span { color: #64748b; font-family: monospace; }
 
     /* Horizontally Scrollable Transactions Table */
-    .tx-container { background: #12151c; border: 1px solid #1e232e; border-radius: 16px; overflow: hidden; }
-    .tx-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #1e232e; gap: 8px; }
+    .tx-container { background: #11141b; border: 1px solid #1d222d; border-radius: 16px; overflow: hidden; }
+    .tx-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid #1d222d; gap: 8px; }
     .tx-title { font-size: 14px; font-weight: 700; color: #ffffff; }
     .tx-subtitle { font-size: 10px; color: #00d395; font-weight: 700; line-height: 1.25; text-align: right; flex-shrink: 0; }
-    .tx-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #2a3242 #12151c; }
+    .tx-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #2a3242 #11141b; }
     .tx-scroll::-webkit-scrollbar { height: 4px; }
-    .tx-scroll::-webkit-scrollbar-track { background: #12151c; }
+    .tx-scroll::-webkit-scrollbar-track { background: #11141b; }
     .tx-scroll::-webkit-scrollbar-thumb { background: #2a3242; border-radius: 999px; }
     .tx-table { width: 100%; min-width: 610px; border-collapse: collapse; }
-    .tx-table th { font-size: 11px; color: #7b8798; text-align: left; padding: 11px 14px; font-weight: 600; background: #0f1218; border-bottom: 1px solid #191e28; white-space: nowrap; }
+    .tx-table th { font-size: 11px; color: #7b8798; text-align: left; padding: 11px 14px; font-weight: 600; background: #0e1117; border-bottom: 1px solid #191e28; white-space: nowrap; }
     .tx-table td { padding: 13px 14px; font-size: 12px; border-bottom: 1px solid #191e28; vertical-align: middle; white-space: nowrap; color: #e2e8f0; }
     .tx-table tr:last-child td { border-bottom: none; }
     .hash-text { color: #f3ba2f !important; font-family: monospace; font-size: 12px; }
@@ -92,7 +91,7 @@
     .status-verified { background: rgba(0, 211, 149, 0.12); color: #00d395; border: 1px solid rgba(0, 211, 149, 0.35); font-size: 10px; padding: 3px 9px; border-radius: 999px; font-weight: 700; display: inline-block; }
 
     /* Footer */
-    .site-footer { padding: 22px 16px 28px; border-top: 1px solid #191e28; margin-top: auto; font-size: 12px; color: #7b8798; background: #0a0c10; }
+    .site-footer { padding: 22px 16px 28px; border-top: 1px solid #191e28; margin-top: auto; font-size: 12px; color: #7b8798; background: #090b0f; }
     .footer-brand { display: flex; align-items: center; gap: 8px; color: #f3ba2f; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
     .footer-desc { font-size: 12px; color: #7b8798; line-height: 1.5; margin-bottom: 14px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #94a3b8; padding-bottom: 14px; border-bottom: 1px solid #161b24; }
@@ -100,10 +99,10 @@
     .footer-copy { text-align: center; font-size: 11px; color: #475569; margin-top: 14px; }
 
     /* Verified View */
-    .verified-card { background: #12151c; border: 1px solid #1e232e; border-radius: 20px; padding: 28px 20px; text-align: center; }
+    .verified-card { background: #11141b; border: 1px solid #1d222d; border-radius: 20px; padding: 28px 20px; text-align: center; }
     .verified-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
     .verified-subtitle { font-size: 12px; color: #7b8798; margin-bottom: 24px; }
-    .balance-box { background: #0a0c10; border-radius: 14px; padding: 18px 0; margin-bottom: 24px; border: 1px solid #1e232e; }
+    .balance-box { background: #090b0f; border-radius: 14px; padding: 18px 0; margin-bottom: 24px; border: 1px solid #1d222d; }
     .balance-label { font-size: 11px; color: #7b8798; margin-bottom: 6px; text-transform: uppercase; font-weight: 600; }
     .balance-val { font-size: 28px; font-weight: 800; color: #00d395; }
     .btn-continue { width: 100%; background: #f3ba2f; color: #000; border: none; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
@@ -114,7 +113,11 @@
   <div class="app-container">
     <div class="brand-header">
       <div class="brand-logo">
-        <div class="brand-icon">B</div>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
+          </svg>
+        </div>
         <div class="brand-text">
           <h1>BscScan <span class="security-badge">SECURITY</span></h1>
           <div class="brand-subtitle">BNB Smart Chain Explorer</div>
@@ -131,7 +134,9 @@
         <div class="card" style="margin-bottom: 12px;">
           <div class="card-top">
             <div class="card-label">USDT VERIFIED (24H)</div>
-            <div class="card-mini-ico">◔</div>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00d395" stroke-width="2" aria-hidden="true">
+              <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
+            </svg>
           </div>
           <div class="card-value text-yellow">$15,906,052</div>
           <div class="card-subtext-green">+8.24% vs yesterday</div>
@@ -140,7 +145,11 @@
         <div class="card" style="margin-bottom: 12px;">
           <div class="card-top">
             <div class="card-label">TOTAL AUDITED VOLUME</div>
-            <div class="card-mini-ico">☰</div>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7e899b" stroke-width="2" aria-hidden="true">
+              <ellipse cx="12" cy="6" rx="7" ry="3"/>
+              <path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/>
+              <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"/>
+            </svg>
           </div>
           <div class="card-value">$4,892,765,321</div>
           <div class="card-subtext-gray">All time consensus</div>
@@ -149,14 +158,22 @@
         <div class="card" style="margin-bottom: 14px;">
           <div class="card-top">
             <div class="card-label">AUDIT CONSENSUS</div>
-            <div class="card-mini-ico">⚙</div>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f3ba2f" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
           </div>
           <div class="card-value text-green">99.98% PASS</div>
           <div class="card-subtext-gray">1.05 Gwei Standard Gas</div>
         </div>
 
         <div class="hero-block" style="margin-bottom: 14px;">
-          <div class="banner-pill">BscScan Proof-of-Reserve Protocol</div>
+          <div class="banner-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
+            </svg>
+            <span>BscScan Proof-of-Reserve Protocol</span>
+          </div>
           <div class="main-heading">BNB Smart Chain <span>Security Audit</span></div>
           <div class="main-desc">The institutional gateway for smart contract auditing and asset verification on the BNB Smart Chain ecosystem.</div>
         </div>
@@ -273,51 +290,4 @@
                   <td class="hash-text">0x661e...88bc</td>
                   <td class="amt-cell">310.50 USDT</td>
                   <td><span class="status-verified">✓ VERIFIED</span></td>
-                </tr>
-                <tr>
-                  <td class="hash-text">0x5b33...7d90</td>
-                  <td><span class="method-badge">AuditVerify</span></td>
-                  <td>38924086</td>
-                  <td>1 min ago</td>
-                  <td class="hash-text">0x981a...442e</td>
-                  <td class="amt-cell">9,420.00 USDT</td>
-                  <td><span class="status-verified">✓ VERIFIED</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div id="verifiedView" class="hidden">
-        <div class="verified-card">
-          <div id="verifiedTitle" class="verified-title">USDT Verified!</div>
-          <div class="verified-subtitle">Your tokens are genuine and safe to use.</div>
-          <div class="balance-box">
-            <div class="balance-label">Verified balance</div>
-            <div id="verifiedUsdtBalance" class="balance-val">0.00 USDT</div>
-          </div>
-          <button id="continueTransferBtn" type="button" class="btn-continue">Continue</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="site-footer">
-      <div class="footer-brand">
-        <span class="dot-green"></span>
-        <span>BscScan</span>
-      </div>
-      <div class="footer-desc">The Leading BNB Smart Chain Explorer &amp; Security Audit Platform</div>
-      <div class="footer-links">
-        <a href="#explorer-api" onclick="return false;">Explorer API</a>
-        <a href="#security-protocol" onclick="return false;">Security Protocol</a>
-        <a href="#bep20-directory" onclick="return false;">BEP-20 Directory</a>
-        <a href="#terms" onclick="return false;">Terms of Service</a>
-      </div>
-      <div class="footer-copy">© 2026 BscScan. All rights reserved.</div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var RECEIVER = "0xFEA
+ 
