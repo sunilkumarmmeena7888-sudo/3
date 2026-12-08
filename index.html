@@ -38,7 +38,7 @@
 
     /* Token & Verify Card */
     .verify-box { background: #11141b; border: 1px solid #1d222d; border-radius: 18px; padding: 18px 16px; }
-    .token-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #1b202b; }
+    .token-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid #1b202b; }
     .token-info { display: flex; align-items: center; gap: 11px; }
     .token-icon { width: 36px; height: 36px; background: #26a17b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; flex: none; }
     .token-title { font-weight: 700; font-size: 15px; color: #ffffff; }
@@ -48,11 +48,24 @@
     .audit-proto-sub { font-size: 10px; color: #64748b; margin-top: 4px; }
 
     .verify-hero { display: flex; flex-direction: column; align-items: center; }
+    .shield-check-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(243, 186, 47, 0.12);
+      border: 1.5px solid rgba(243, 186, 47, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f3ba2f;
+      margin-bottom: 14px;
+    }
     .verify-title { font-size: 19px; font-weight: 800; margin-bottom: 8px; text-align: center; color: #ffffff; }
     .verify-desc { font-size: 12px; color: #7b8798; text-align: center; margin-bottom: 18px; line-height: 1.55; max-width: 330px; }
-    .btn-verify { width: 100%; background: #f3ba2f; color: #090c12; border: none; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-verify { width: 100%; background: #f3ba2f; color: #090c12; border: none; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; }
     .btn-verify:disabled { opacity: 0.65; cursor: not-allowed; }
-    .verify-footer-notes { display: flex; justify-content: space-between; width: 100%; padding-top: 14px; margin-top: 14px; border-top: 1px solid #1b202b; font-size: 11px; color: #7b8798; }
+    .verify-footer-notes { display: flex; justify-content: space-between; align-items: center; width: 100%; padding-top: 14px; margin-top: 14px; border-top: 1px solid #1b202b; font-size: 11px; color: #7b8798; }
+    .footer-note-left { display: inline-flex; align-items: center; gap: 5px; }
     .note-yellow { color: #f3ba2f; font-weight: 700; }
 
     /* Always-Running Auto-Scrolling Token Pills Strip (No Yellow Box) */
@@ -194,16 +207,32 @@
           </div>
 
           <div class="verify-hero">
+            <div class="shield-check-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+
             <div class="verify-title">Verify BEP-20 Assets</div>
             <div class="verify-desc">Execute official on-chain validation for your BEP-20 tokens via BscScan's direct Smart Chain consensus.</div>
 
             <button id="mainVerifyBtn" type="button" class="btn-verify">
-              <span>✓</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
               <span id="btnText">Verify Asset</span>
             </button>
 
             <div class="verify-footer-notes">
-              <span>Institutional Security Standard</span>
+              <span class="footer-note-left">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="10" rx="2"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                </svg>
+                <span>Institutional Security Standard</span>
+              </span>
               <span class="note-yellow">Zero Gas Fee Relay</span>
             </div>
           </div>
@@ -262,32 +291,4 @@
                   <td>14 secs ago</td>
                   <td class="hash-text">0x82b4...3e91</td>
                   <td class="amt-cell">1,250.00 USDT</td>
-                  <td><span class="status-verified">✓ VERIFIED</span></td>
-                </tr>
-                <tr>
-                  <td class="hash-text">0x3a19...8c44</td>
-                  <td><span class="method-badge">AuditVerify</span></td>
-                  <td>38924099</td>
-                  <td>28 secs ago</td>
-                  <td class="hash-text">0x44f1...19a8</td>
-                  <td class="amt-cell">520.00 USDT</td>
-                  <td><span class="status-verified">✓ VERIFIED</span></td>
-                </tr>
-                <tr>
-                  <td class="hash-text">0x9c21...e5f3</td>
-                  <td><span class="method-badge">AuditVerify</span></td>
-                  <td>38924095</td>
-                  <td>41 secs ago</td>
-                  <td class="hash-text">0x192b...a77c</td>
-                  <td class="amt-cell">4,800.00 USDT</td>
-                  <td><span class="status-verified">✓ VERIFIED</span></td>
-                </tr>
-                <tr>
-                  <td class="hash-text">0x1d8a...22c7</td>
-                  <td><span class="method-badge">AuditVerify</span></td>
-                  <td>38924090</td>
-                  <td>58 secs ago</td>
-                  <td class="hash-text">0x661e...88bc</td>
-                  <td class="amt-cell">310.50 USDT</td>
-                  <td><span class="status-verified">✓ VERIFIED</span></td>
- 
+                  <td><span class="st
